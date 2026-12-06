@@ -4,15 +4,17 @@ BROKER = "industrial.api.ubidots.com"
 PORT = 1883
 TOPIC = "/v1.6/devices/esp32/#"
 MQTT_USER = "INSERT_YOUR_UBIDOTS_TOKEN_HERE"
+QOS = 2
 
 def on_connect(client, userdata, flags, reason_code, properties):
     print(f"Verbunden mit MQTT-Broker: {reason_code}")
-    client.subscribe(TOPIC)
+    client.subscribe(TOPIC, QOS)
 
 
 def on_message(client, userdata, msg):
-    wert = msg.payload.decode("utf-8")
-    print(f"{msg.topic}: {wert}")
+    payload_empfangen = msg.payload.decode("utf-8")
+    qos_empfangen = msg.qos
+    print(f"{msg.topic}: {payload_empfangen} mit QoS {qos_empfangen}")
 
 
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, )
