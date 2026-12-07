@@ -14,7 +14,7 @@ constexpr char* UBIDOTS_TOKEN = "...";  // your Ubidots TOKEN
 constexpr char* UBIDOTS_DEVICE_API_LABEL = "...";  // your Ubidots devices' API Label
 constexpr long UBIDOTS_PORT = 1883;  // Ubidots broker port 
 
-UbidotsMQTTClient ubidotsClient(wifiClient, UBIDOTS_PORT, UBIDOTS_TOKEN); // initialize client
+UbidotsMQTTClient ubiClient(wifiClient, UBIDOTS_PORT, UBIDOTS_TOKEN); // initialize client
 
 /* DHT sensor related stuff 
 */
@@ -53,7 +53,7 @@ void setup() {
   connectWiFi();
   dht.begin();
 
-  ubidotsClient.setDebug(true);
+  // ubiClient.setDebug(true);
 }
 
 /* main loop
@@ -75,10 +75,10 @@ void loop() {
     Serial.println("Humidity: " + String(h));
     Serial.println("Celsius: " + String(t));
 
-    ubidotsClient.add("dht-temp", t);
-    ubidotsClient.add("dht-hum", h);
+    ubiClient.add("dht-temp", t);
+    ubiClient.add("dht-hum", h);
 
-    if (ubidotsClient.send(UBIDOTS_DEVICE_API_LABEL)) {
+    if (ubiClient.send(UBIDOTS_DEVICE_API_LABEL)) {
       Serial.println("Values successfully sent.");
     }
 
